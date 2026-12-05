@@ -148,3 +148,33 @@ Important architectural decisions and business rules are documented in:
 - `docs/incident-01.md`
 
 These documents explain work order status transitions, Docker configuration decisions, and the database startup race condition encountered during development.
+
+## Continuous Integration (CI)
+
+GridOps uses GitHub Actions to automatically validate code changes.
+
+The CI pipeline runs on:
+
+- Pushes to the `main` branch.
+- Pull requests targeting the `main` branch.
+
+### Automated Checks
+
+The pipeline performs the following checks:
+
+- **Ruff:** Checks Python code quality and formatting issues.
+- **Bandit:** Scans the application code for common security issues.
+- **pip-audit:** Checks project dependencies for known vulnerabilities.
+- **Pytest:** Runs the automated test suite against PostgreSQL 16.
+
+### PostgreSQL Testing Environment
+
+GitHub Actions automatically starts a PostgreSQL 16 service for the test job.
+
+The pipeline waits for the database healthcheck before executing the tests.
+
+### Pull Request Protection
+
+The `main` branch is protected by branch protection rules.
+
+Changes must be submitted through pull requests, and the required CI status check must pass before merging.
