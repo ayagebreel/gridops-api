@@ -19,6 +19,7 @@ GridOps provides a REST API that allows technicians to report faults, supervisor
 - Dockerized application deployment
 - PostgreSQL database integration
 - Database healthcheck and startup dependency management
+- Automated CI pipeline with code quality and security checks
 
 ## Technology Stack
 
@@ -34,6 +35,10 @@ GridOps provides a REST API that allows technicians to report faults, supervisor
 - HTTPX
 - Psycopg
 - Ruff
+- Git
+- GitHub Actions
+- Bandit
+- pip-audit
 
 ## Project Structure
 
@@ -42,10 +47,14 @@ gridops-api/
 ├── app/
 ├── tests/
 ├── docs/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── Dockerfile
 ├── compose.yaml
 ├── .dockerignore
 ├── requirements.txt
+├── requirements-dev.txt
 └── README.md
 ```
 
@@ -132,13 +141,21 @@ Do not use `docker compose down -v` unless you intentionally want to delete the 
 
 ## Running Tests
 
-The automated test suite uses an in-memory SQLite database through SQLAlchemy test fixtures.
+The automated test suite supports two database environments:
 
-Tests can be executed inside the API container using:
+### Local Testing
+
+Local automated tests use an in-memory SQLite database through SQLAlchemy test fixtures.
+
+Run the tests inside the API container using:
 
 ```bash
 docker compose run --rm api pytest -v
 ```
+
+### CI Testing
+
+GitHub Actions runs the automated test suite against PostgreSQL 16 to validate database integration in the CI environment.
 
 ## Architecture Decisions
 
